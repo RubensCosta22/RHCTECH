@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RHC Tech — Produtos digitais feitos para a vida real</title>
-  <meta name="description" content="A RHC Tech cria produtos digitais próprios para treino, viagens e operações: RHC Training, H&NTrip e Inspecto.">
+  <meta name="description" content="A RHC Tech cria produtos digitais próprios para treino, viagens e operações: RHC Training, H&amp;NTrip e Dashboard de Performance Operacional.">
   <meta name="theme-color" content="#08090b">
   <link rel="canonical" href="https://rhctech.com.br/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090b'/%3E%3Cpath d='M15 14h8v36h-8zm14 0h8v36h-8zm14 0h6c4 0 7 4 7 9s-4 9-9 9H37V14z' fill='%23f5f7fa'/%3E%3Crect x='15' y='35' width='41' height='6' rx='3' fill='%23c8ff3d'/%3E%3C/svg%3E">
@@ -24,20 +24,144 @@
     @media(max-width:1100px){.wrap{width:min(100% - 64px,1100px)}.hero-grid{grid-template-columns:1fr;gap:56px}.hero{padding-top:132px}.hero-products{min-height:590px;max-width:820px;width:100%}.training-layout{grid-template-columns:1fr;gap:58px}.training-stage{max-width:920px}.trip-top{grid-template-columns:1fr;gap:34px;margin-bottom:52px}.trip-top .product-copy{max-width:690px}.engineering-head{grid-template-columns:1fr;gap:32px}.engineering-head .lead{justify-self:start}.principles{grid-template-columns:repeat(2,1fr)}.principle:nth-child(2){border-right:0}.principle:nth-child(3),.principle:nth-child(4){border-top:1px solid var(--line)}.contact-grid{grid-template-columns:1fr;gap:48px}}
     @media(max-width:760px){.wrap{width:calc(100% - 36px)}.nav-row{height:68px}.menu-button{display:block}.nav-links{position:fixed;inset:68px 0 auto;padding:24px 18px 28px;display:none;flex-direction:column;align-items:stretch;gap:6px;background:rgba(8,9,11,.98);border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.nav-links a{padding:13px 6px}.nav-cta{border-radius:14px;text-align:center}.hero{min-height:auto;padding:120px 0 72px}.display{font-size:clamp(54px,16vw,78px)}.hero-copy .lead{margin-top:24px}.hero-products{min-height:500px;margin-top:14px}.product-preview.training-preview{width:96%;left:-8%;top:8px}.product-preview.trip-preview{width:94%;right:-10%;bottom:4px}.preview-head{height:42px}.proof-strip{padding:28px 0}.proof-row{grid-template-columns:1fr;gap:14px}.product-section{padding:100px 0}.training-stage{padding:20px 0 48px 4%}.training-note{width:68%;padding:14px}.trip-stage{min-height:0;padding:22px;border-radius:22px}.trip-screen{width:100%}.trip-index{position:relative;right:auto;top:auto;width:100%;margin-top:18px;grid-template-columns:repeat(3,1fr)}.trip-index div{text-align:center;padding:12px 8px;font-size:10px}.trip-caption{position:relative;right:auto;bottom:auto;width:100%;margin:18px 0 0}.paused-card{grid-template-columns:auto 1fr}.paused-status{grid-column:2}.engineering{padding:100px 0}.principles{grid-template-columns:1fr}.principle,.principle+.principle{padding:26px 0;border-right:0;border-top:1px solid var(--line);min-height:0}.principle:first-child{border-top:0}.principle h3{margin-top:24px}.contact{padding-top:100px}footer{margin-top:80px;flex-direction:column;align-items:flex-start;gap:18px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  
+    section[id]{scroll-margin-top:78px}
+    .hero{--accent:var(--lime);position:relative;isolation:isolate}
+    .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 75% 50%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 52%)}
+    .hero .display{font-size:clamp(44px,5.55vw,88px);line-height:1.02}
+    .hero-copy .display em,.demo strong,.demo a{color:var(--accent)}
+    .demo{min-width:0}
+    .choices{display:flex;gap:20px;border-bottom:1px solid var(--line)}
+    .choices button{cursor:pointer;padding:14px 0;background:none;color:var(--muted);border:0;border-bottom:2px solid transparent;font-weight:650}
+    .choices button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+    .demo article{padding:32px 0;animation:enter .55s var(--ease)}
+    .demo h2{font-size:clamp(24px,2.3vw,38px);letter-spacing:-.04em;margin:0 0 18px}
+    .demo strong{font-size:clamp(30px,4vw,64px);letter-spacing:-.05em}
+    .demo p{line-height:1.55;color:#d0d4dc}
+    .demo small{display:block;margin-top:24px;color:var(--muted)}
+    .demo svg{display:block;width:100%;color:var(--accent);overflow:visible;margin:18px 0}
+    .trace{stroke-dasharray:1;animation:draw 1.65s ease-out both;filter:drop-shadow(0 0 7px currentColor)}
+    .demo rect{transform-origin:bottom;transform-box:fill-box;animation:grow 1s var(--ease) both}
+    .no-js .choices{display:none}
+    .operations{background:linear-gradient(115deg,#20160e,#090a0c 65%)}
+    .operations .kicker,.operations a,.operations strong{color:var(--orange)}
+    .operations h2{max-width:16ch;margin:22px 0}
+    .operations .lead{max-width:60ch;margin-bottom:24px}
+    .results{display:flex;gap:32px;flex-wrap:wrap;margin:38px 0}
+    .results strong{display:block;font-size:clamp(22px,2.6vw,42px);letter-spacing:-.04em;margin-top:10px}
+    @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    @keyframes grow{from{transform:scaleY(0)}}
+    @keyframes enter{from{opacity:0;transform:translateY(16px)}}
+    @media(prefers-reduced-motion:no-preference){
+      .in .training-screen,.in .trip-screen{animation:enter 1s var(--ease)}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .demo *{animation:none!important}
+    }
+    @media(max-width:600px){
+      .choices{gap:0;justify-content:space-between;font-size:13px}
+      .hero-grid{gap:30px}
+      .hero .display{font-size:11vw}
+      .demo article{padding-bottom:0}
+    }
   </style>
 </head>
 <body class="no-js">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <nav class="nav" id="nav" aria-label="Navegação principal"><div class="wrap nav-row"><a class="brand" href="#topo" aria-label="RHC Tech, início"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H7V21H3V3ZM10.5 3H14.5V21H10.5V3ZM18 3H21C21 3 22 4.5 22 7C22 9.5 20 11 18 11H14.5V3H18Z" fill="#F5F7FA"/><rect x="3" y="12.5" width="19" height="2.6" rx="1.3" fill="#C8FF3D"/></svg>RHC <span>Tech</span></a><button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><span></span></button><div class="nav-links" id="navLinks"><a href="#produtos">Produtos</a><a href="#engenharia">Engenharia</a><a href="#sobre">Sobre</a><a class="nav-cta" href="#contato">Falar com a RHC →</a></div></div></nav>
   <main id="conteudo">
-    <header class="hero" id="topo"><div class="wrap hero-grid"><div class="hero-copy reveal"><div class="eyebrow">RHC Tech · Produtos próprios</div><h1 class="display">Software para a vida <em>em movimento.</em></h1><p class="lead">Criamos produtos digitais claros, confiáveis e feitos para desaparecer quando a ação começa — no treino, na viagem e no trabalho.</p><div class="hero-actions"><a class="btn primary" href="#produtos">Conhecer os produtos →</a><a class="btn" href="#engenharia">Como construímos</a></div></div><div class="hero-products reveal" aria-label="Produtos RHC Tech"><article class="product-preview training-preview"><div class="preview-head"><strong>RHC Training</strong><span class="status-dot">Disponível</span></div><div class="preview-image"><img src="assets/rhc-training-site.webp?v=20260724-4" alt="Interface atual do RHC Training mostrando o Centro geral, métricas e evolução de treinos"></div></article><article class="product-preview trip-preview"><div class="preview-head"><strong>H&amp;NTrip</strong><span class="status-dot">Disponível</span></div><div class="preview-image"><img src="assets/hntrip-site.webp?v=20260724-4" alt="Interface atual do H&NTrip mostrando viagens planejadas"></div></article></div></div></header>
-    <section class="proof-strip" id="sobre"><div class="wrap proof-row reveal"><strong>Não somos uma coleção de projetos. Construímos produtos que usamos.</strong><p>Cada produto resolve um problema diferente, mas compartilha o mesmo padrão: menos ruído, decisões mais claras e engenharia que prioriza confiabilidade antes de aparência.</p></div></section>
-    <section class="product-section" id="produtos" aria-labelledby="training-title"><div class="wrap training-layout"><div class="product-copy reveal"><div class="kicker lime">RHC Training · Treino</div><h2 class="section-title" id="training-title">Treine.<br>Registre.<br>Evolua.</h2><p class="lead">Planejamento, execução, progressão e histórico em uma experiência feita para acompanhar o treino — sem disputar atenção com ele.</p><div class="capabilities" aria-label="Recursos do RHC Training"><span class="capability">Planejamento</span><span class="capability">Progressão</span><span class="capability">Histórico</span><span class="capability">Estatísticas</span></div><a class="product-cta lime" href="https://rhc-training.onrender.com/" target="_blank" rel="noopener noreferrer">Conhecer RHC Training</a></div><div class="training-stage reveal"><span class="training-accent" aria-hidden="true"></span><div class="training-screen"><img src="assets/rhc-training-site.webp?v=20260724-4" alt="Centro geral do RHC Training com métricas, gráficos de treinos e leitura por perfil"></div><div class="training-note"><small>Menos interface</small><p>O produto organiza o treino e deixa a execução ocupar o centro da experiência.</p></div></div></div></section>
-    <section class="product-section trip-section" aria-labelledby="trip-title"><div class="wrap"><div class="trip-top"><div class="product-copy reveal"><div class="kicker blue">H&amp;NTrip · Viagens</div><h2 class="section-title" id="trip-title">Planeje menos.<br>Viaje mais.</h2></div><div class="product-copy reveal"><p class="lead">Roteiro, reservas, orçamento, documentos e memórias no mesmo lugar — antes, durante e depois da viagem.</p><div class="capabilities" aria-label="Recursos do H&NTrip"><span class="capability">Roteiro</span><span class="capability">Orçamento</span><span class="capability">Reservas</span><span class="capability">Documentos</span><span class="capability">Memórias</span></div><a class="product-cta blue" href="https://h-ntrip.onrender.com/" target="_blank" rel="noopener noreferrer">Explorar H&amp;NTrip</a></div></div><div class="trip-stage reveal"><div class="trip-screen"><img src="assets/hntrip-site.webp?v=20260724-4" alt="Tela do H&NTrip com viagens planejadas, datas e orçamento"></div><div class="trip-index" aria-hidden="true"><div>Planejar</div><div>Viajar</div><div>Lembrar</div></div><p class="trip-caption">Uma experiência mais calma para organizar o que importa sem transformar a viagem em uma planilha.</p></div></div></section>
-    <section class="paused" aria-labelledby="inspecto-title"><div class="wrap"><div class="paused-card reveal"><span class="paused-index">03</span><div><h3 id="inspecto-title">Inspecto</h3><p>Inspeções e evidências operacionais assistidas por IA. Produto mantido em pausa enquanto priorizamos os produtos ativos.</p></div><span class="paused-status">Em pausa</span></div></div></section>
+    <header class="hero" id="topo">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <h1 class="display">Menos tempo procurando.<br><em>Mais tempo fazendo.</em></h1>
+          <p class="lead">Criamos software para acompanhar seu treino, planejar viagens e tomar decisões durante o turno.</p>
+          <div class="hero-actions"><a class="btn primary" href="#produtos">Explorar soluções ↓</a><a class="btn" href="#contato">Falar com a RHC</a></div>
+        </div>
+        <div class="demo">
+          <div class="choices" role="group" aria-label="Escolha uma demonstração">
+            <button aria-controls="training" data-color="lime">Treino</button>
+            <button aria-controls="trip" data-color="blue">Viagem</button>
+            <button aria-controls="ops" data-color="orange">Operação</button>
+          </div>
+          <article id="training">
+            <h2>Qual foi sua última carga?</h2>
+            <strong>40 → 47,5 kg</strong>
+            <svg viewBox="0 0 540 150" aria-hidden="true">
+              <path d="M0 12H540 M0 54H540 M0 96H540 M0 138H540" stroke="#ffffff20"/>
+              <path class="trace" d="M0 132 L90 110 L180 110 L270 68 L360 68 L450 27 L540 12" pathLength="1" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="540" cy="12" r="7" fill="currentColor"/>
+            </svg>
+            <p>No RHC Training, consulte as séries anteriores e acompanhe a evolução da carga a cada treino.</p>
+            <a href="#produtos">Ver RHC Training ↓</a>
+            <small>Demonstração com dados simulados</small>
+          </article>
+          <article id="trip">
+            <h2>Onde ficou a reserva do hotel?</h2>
+            <strong>Guarujá → Paraty</strong>
+            <svg viewBox="0 0 540 150" aria-hidden="true">
+              <path d="M0 12H540 M0 54H540 M0 96H540 M0 138H540" stroke="#ffffff20"/>
+              <path class="trace" d="M0 115 C100 -60 155 190 270 83 S420 170 540 12" pathLength="1" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="540" cy="12" r="7" fill="currentColor"/>
+            </svg>
+            <p>No H&amp;NTrip, encontre a reserva junto do roteiro, dos documentos e do orçamento da viagem.</p>
+            <a href="#viagens">Ver H&amp;NTrip ↓</a>
+            <small>Demonstração com dados simulados</small>
+          </article>
+          <article id="ops">
+            <h2>Quando a descarga perdeu ritmo?</h2>
+            <strong>24 → 12 vagões/h</strong>
+            <svg viewBox="0 0 540 150" aria-hidden="true">
+              <path d="M0 12H540 M0 54H540 M0 96H540 M0 138H540" stroke="#ffffff20"/>
+              <rect x="0" y="18" width="46" height="120" rx="5" fill="currentColor" opacity="0.45" style="animation-delay:0ms"/>
+              <rect x="61" y="23" width="46" height="115" rx="5" fill="currentColor" opacity="0.45" style="animation-delay:70ms"/>
+              <rect x="122" y="18" width="46" height="120" rx="5" fill="currentColor" opacity="0.45" style="animation-delay:140ms"/>
+              <rect x="183" y="28" width="46" height="110" rx="5" fill="currentColor" opacity="0.45" style="animation-delay:210ms"/>
+              <rect x="244" y="38" width="46" height="100" rx="5" fill="currentColor" opacity="0.45" style="animation-delay:280ms"/>
+              <rect x="305" y="78" width="46" height="60" rx="5" fill="currentColor" opacity="1" style="animation-delay:350ms"/>
+              <rect x="366" y="88" width="46" height="50" rx="5" fill="currentColor" opacity="1" style="animation-delay:420ms"/>
+              <rect x="427" y="73" width="46" height="65" rx="5" fill="currentColor" opacity="1" style="animation-delay:490ms"/>
+              <rect x="488" y="78" width="46" height="60" rx="5" fill="currentColor" opacity="1" style="animation-delay:560ms"/>
+            </svg>
+            <p>Compare o ritmo de descarga com as paradas do turno para investigar a queda de produtividade.</p>
+            <a href="#operacao">Ver estudo de caso ↓</a>
+            <small>Demonstração com dados simulados</small>
+          </article>
+        </div>
+      </div>
+    </header>
+    <section class="proof-strip" id="sobre"><div class="wrap proof-row reveal"><strong>Construímos produtos que usamos.</strong><p>Cada produto resolve um problema diferente, mas compartilha o mesmo padrão: menos ruído, decisões mais claras e engenharia que prioriza confiabilidade antes de aparência.</p></div></section>
+    <section class="product-section" id="produtos" aria-labelledby="training-title"><div class="wrap training-layout"><div class="product-copy reveal"><div class="kicker lime">RHC Training · Treino</div><h2 class="section-title" id="training-title">Você está<br>evoluindo?</h2><p class="lead">Registre as séries e cargas de hoje. No próximo treino, consulte o histórico para decidir se é hora de aumentar o peso.</p><div class="capabilities" aria-label="Recursos do RHC Training"><span class="capability">Planejamento</span><span class="capability">Progressão</span><span class="capability">Histórico</span><span class="capability">Estatísticas</span></div><a class="product-cta lime" href="https://rhc-training.onrender.com/" target="_blank" rel="noopener noreferrer">Conhecer RHC Training</a></div><div class="training-stage reveal"><span class="training-accent" aria-hidden="true"></span><div class="training-screen"><img src="assets/rhc-training-site.webp?v=20260724-4" alt="Centro geral do RHC Training com métricas, gráficos de treinos e leitura por perfil"></div><div class="training-note"><small>Histórico de treinos</small><p>Compare sua frequência e o volume de treino ao longo das semanas.</p></div></div></div></section>
+    <section class="product-section trip-section" id="viagens" aria-labelledby="trip-title"><div class="wrap"><div class="trip-top"><div class="product-copy reveal"><div class="kicker blue">H&amp;NTrip · Viagens</div><h2 class="section-title" id="trip-title">Reservas em<br>qual conversa?</h2></div><div class="product-copy reveal"><p class="lead">Reúna passagens, hospedagens e documentos no roteiro. Na hora de embarcar, abra a viagem e encontre o que precisa.</p><div class="capabilities" aria-label="Recursos do H&NTrip"><span class="capability">Roteiro</span><span class="capability">Orçamento</span><span class="capability">Reservas</span><span class="capability">Documentos</span><span class="capability">Memórias</span></div><a class="product-cta blue" href="https://h-ntrip.onrender.com/" target="_blank" rel="noopener noreferrer">Explorar H&amp;NTrip</a></div></div><div class="trip-stage reveal"><div class="trip-screen"><img src="assets/hntrip-site.webp?v=20260724-4" alt="Tela do H&NTrip com viagens planejadas, datas e orçamento"></div><div class="trip-index" aria-hidden="true"><div>Planejar</div><div>Viajar</div><div>Lembrar</div></div><p class="trip-caption">Uma experiência mais calma para organizar o que importa sem transformar a viagem em uma planilha.</p></div></div></section>
+    <section id="operacao" class="product-section operations" aria-labelledby="ops-title">
+      <div class="wrap reveal">
+        <div class="kicker">Dashboard de Performance Operacional · Estudo de caso</div>
+        <h2 class="section-title" id="ops-title">O turno ainda está em curso. E os resultados?</h2>
+        <p class="lead">Antes, a equipe aguardava a consolidação dos relatórios. O painel reúne descargas, vagões por hora e tempo parado por equipamento para investigar gargalos durante o turno.</p>
+        <div class="results">
+          <div>Atualização diária<strong>3 horas → tempo real</strong></div>
+          <div>Atualização mensal<strong>24 horas → tempo real</strong></div>
+        </div>
+        <a class="product-cta" href="https://github.com/RubensCosta22/Dashboard-de-Performance-operacional-" target="_blank" rel="noopener noreferrer">Ver painel e resultados no GitHub</a>
+      </div>
+    </section>
+    <section class="paused" aria-labelledby="inspecto-title"><div class="wrap"><div class="paused-card reveal"><span class="paused-index">04</span><div><h3 id="inspecto-title">Inspecto</h3><p>Inspeções e evidências operacionais assistidas por IA. Produto mantido em pausa enquanto priorizamos os produtos ativos.</p></div><span class="paused-status">Em pausa</span></div></div></section>
     <section class="engineering" id="engenharia" aria-labelledby="engineering-title"><div class="wrap"><div class="engineering-head"><div class="reveal"><div class="eyebrow">Engenharia RHC Tech</div><h2 class="section-title" id="engineering-title" style="margin-top:24px">Qualidade não entra no final.</h2></div><p class="lead reveal">Antes de escrever código, definimos o problema, o risco e como provar que a mudança funciona. Segurança, experiência e confiabilidade fazem parte da especificação — não de uma correção posterior.</p></div><div class="principles reveal"><article class="principle"><span>01</span><h3>Especificado</h3><p>Mudanças materiais começam com escopo, critérios de aceite e risco explícitos.</p></article><article class="principle"><span>02</span><h3>Revisado</h3><p>Decisões importantes passam por revisão adversarial antes de virar implementação.</p></article><article class="principle"><span>03</span><h3>Verificado</h3><p>Teste, segurança, UX e evidência definem o que realmente significa “pronto”.</p></article><article class="principle"><span>04</span><h3>Confiável</h3><p>Deploy bem-sucedido não basta: produto saudável precisa funcionar no mundo real.</p></article></div></div></section>
     <section class="contact" id="contato" aria-labelledby="contact-title"><div class="wrap"><div class="contact-grid"><div class="reveal"><div class="eyebrow">RHC Tech</div><h2 id="contact-title">Produtos digitais.<br>Feitos com intenção.</h2></div><div class="contact-side reveal"><p>Para conversar sobre a RHC Tech, seus produtos ou uma possível parceria:</p><div class="contact-actions"><a class="btn primary" href="https://www.linkedin.com/in/rubens-hcosta/" target="_blank" rel="noopener noreferrer">LinkedIn →</a><a class="btn" href="mailto:rhc.techbr@gmail.com">rhc.techbr@gmail.com</a></div></div></div><footer><span>© 2026 RHC Tech. Produtos próprios, engenharia responsável.</span><div class="legal"><a href="pages/privacidade.html">Privacidade</a><a href="pages/termos.html">Termos</a></div></footer></div></section>
   </main>
+  <script>
+    const hero = document.querySelector('.hero');
+    const choices = hero.querySelectorAll('.choices button');
+    function showDemo(selected) {
+      hero.style.setProperty('--accent', 'var(--' + selected.dataset.color + ')');
+      for (const button of choices) {
+        const active = button === selected;
+        button.setAttribute('aria-pressed', String(active));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+      }
+    }
+    choices.forEach(button => button.addEventListener('click', () => showDemo(button)));
+    showDemo(choices[0]);
+  </script>
   <script>document.body.classList.remove('no-js');const nav=document.getElementById('nav');const menuButton=document.getElementById('menuButton');const navLinks=document.getElementById('navLinks');const setScrolled=()=>nav.classList.toggle('scrolled',window.scrollY>12);setScrolled();window.addEventListener('scroll',setScrolled,{passive:true});menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!open));menuButton.setAttribute('aria-label',open?'Abrir menu':'Fechar menu');navLinks.classList.toggle('open',!open);document.body.classList.toggle('menu-open',!open)});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Abrir menu');navLinks.classList.remove('open');document.body.classList.remove('menu-open')}));document.addEventListener('keydown',event=>{if(event.key==='Escape'&&navLinks.classList.contains('open')){menuButton.click();menuButton.focus()}});const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const reveals=document.querySelectorAll('.reveal');if(reducedMotion||!('IntersectionObserver'in window)){reveals.forEach(element=>element.classList.add('in'))}else{const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target)}})},{threshold:.12,rootMargin:'0px 0px -40px'});reveals.forEach(element=>observer.observe(element))}</script>
 </body>
 </html>
