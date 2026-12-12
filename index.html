@@ -159,6 +159,16 @@
       .demo:not(.in) *{animation-play-state:paused}
       .demo.in rect{animation-name:grow}
     }
+    .film{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:-1;transition:opacity .45s}
+    .film.ready{opacity:1}
+    .playback{position:absolute;right:5%;top:100px;cursor:pointer;background:#08090bbf;color:white;border:1px solid #ffffff66;border-radius:24px;padding:11px 16px;font-size:14px}
+    .cinema:after{pointer-events:none;background:linear-gradient(90deg,#0204089c,transparent 85%),linear-gradient(0deg,#020407ed,transparent 85%)}
+    @media(prefers-reduced-motion:no-preference){
+      @supports(animation-timeline:view()){
+        .scene.in .photo{animation:steps-in linear both,push-in linear both;animation-timeline:view(),view();animation-range:entry 0% entry 70%,entry 0% exit 100%}
+        .demo.in .trace,.demo.in rect{animation-timing-function:linear;animation-delay:0s!important;animation-timeline:view();animation-range:entry 0% cover 40%}
+      }
+    }
   </style>
 </head>
 <body class="no-js">
@@ -167,6 +177,8 @@
   <main id="conteudo">
     <header id="topo" class="cinema shot-0">
       <div class="photo" aria-hidden="true"></div>
+      <video class="film" muted playsinline loop preload="none" aria-hidden="true"></video>
+      <button type="button" class="playback" hidden>Pausar vídeo</button>
       <div class="wrap intro" aria-live="polite">
         <h1>Seu ritmo.<br>Sua <em>evolução.</em></h1>
         <p>Quanto você levantou no último treino?</p>
@@ -263,7 +275,56 @@
   </main>
   <script>
     const stage = document.querySelector('.cinema');
-    const selectors = stage.querySelectorAll('button');
+    const selectors = stage.querySelectorAll('.selector button');
+    // Pexels video IDs in product order: 36623786, 32445782, 35841025.
+    const films = ['treino', 'viagem', 'porto'];
+    const video = stage.querySelector('.film');
+    const playback = stage.querySelector('.playback');
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    let pausedByUser = false;
+    let visible = false;
+    let selectedFilm = 0;
+
+    function syncFilm() {
+      if (motionPreference.matches || (navigator.connection && navigator.connection.saveData) || !video.canPlayType('video/webm')) {
+        video.pause();
+        video.classList.remove('ready');
+        playback.hidden = true;
+        return;
+      }
+      if (!visible || document.hidden || pausedByUser) {
+        video.pause();
+        return;
+      }
+      const source = 'assets/' + films[selectedFilm] + '.webm';
+      if (video.getAttribute('src') !== source) video.src = source;
+      video.muted = true;
+      video.play().catch(error => {
+        if (error.name === 'NotAllowedError') {
+          pausedByUser = true;
+          playback.textContent = 'Reproduzir vídeo';
+          playback.hidden = false;
+        }
+      });
+    }
+    video.addEventListener('playing', () => {
+      video.classList.add('ready');
+      playback.hidden = false;
+      playback.textContent = 'Pausar vídeo';
+    });
+    playback.addEventListener('click', () => {
+      pausedByUser = !pausedByUser;
+      playback.textContent = pausedByUser ? 'Reproduzir vídeo' : 'Pausar vídeo';
+      syncFilm();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncFilm();
+      }).observe(stage);
+    }
+    document.addEventListener('visibilitychange', syncFilm);
+    motionPreference.addListener(syncFilm);
     const stories = [
       ['Seu ritmo.', 'evolução.', 'Quanto você levantou no último treino?', '#produtos', 'Conhecer RHC Training'],
       ['Sua viagem.', 'rota.', 'Onde está a reserva que você recebeu há três meses?', '#viagens', 'Explorar H&NTrip'],
@@ -283,6 +344,9 @@
         link.textContent = label + ' ↓';
         const photo = stage.querySelector('.photo');
         photo.replaceWith(photo.cloneNode());
+        selectedFilm = index;
+        video.classList.remove('ready');
+        syncFilm();
       });
     });
 
